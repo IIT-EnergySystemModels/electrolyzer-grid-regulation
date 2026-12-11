@@ -281,7 +281,7 @@ if __name__ == "__main__":
                "Figure_8_geographical_scope")
 
     # Appendix C, regulatory threshold without the downstream margin
-    plot_methods(summary, ["A", "B", "C"], "Figure_C1_allocation_methods_threshold_28_2",
+    plot_methods(summary, ["A", "B"], "Figure_C1_allocation_methods_threshold_28_2",
                  width=0.17, threshold=28.2)
 
     print(f"Figures saved in {FIGURES_DIR}")
