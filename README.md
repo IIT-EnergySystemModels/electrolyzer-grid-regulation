@@ -1,13 +1,19 @@
 # Maximum permitted utilization of grid-connected electrolyzers under EU hydrogen regulation
 
-Code and input data of the paper:
+This repository contains the code and data for the research paper titled "Assessing EU Regulation on Renewable and Low-Carbon Hydrogen Production: Flexibility, Utilization, and Emission Accounting". The study assesses how much the EU framework for renewable fuels of non-biological origin (RFNBOs) and low-carbon hydrogen (LCH) allows a grid-connected electrolyzer to operate, and how the producer's choices on the grid emission allocation method, the temporal aggregation period and the geographical scope affect its maximum utilization and the certified emission intensity of the hydrogen, using the Spanish power system in 2024 as a case study.
 
-> S.Serna, T.Gerres, R.Cossent. "Assessing EU Regulation on Renewable and Low-Carbon Hydrogen Production:Flexibility, Utilization, and Emission Accounting", 2026
+The model is a Mixed-Integer Linear Program (MILP) that maximizes the annual hydrogen production of a plant supplied by a dedicated renewable facility (PV + wind) and by the grid, while the hydrogen stays below the emission threshold of the EU framework.
 
-The model is a Mixed-Integer Linear Program (MILP) that maximizes the annual
-hydrogen production of a plant supplied by a dedicated renewable facility
-(PV + wind) and by the grid, while the hydrogen stays below the emission
-threshold of the EU framework for RFNBOs and low-carbon hydrogen (LCH).
+📄 Authors
+
+* Santiago Serna Zuluaga (sserna@comillas.edu, [@ssernaz721](https://github.com/ssernaz721))
+* Timo Gerres
+* Rafael Cossent
+
+🏛 Affiliations
+
+* Universidad Pontificia Comillas, ICAI, Instituto de Investigación Tecnológica (IIT), Madrid, Spain
+
 
 ## Structure
 
@@ -28,8 +34,12 @@ python main.py
 python plots.py
 ```
 
-`main.py` uses by default the open-source solver HiGHS. Gurobi is offered as alternative, although it needs a license (free for
-academic use) [Gurobi](https://www.gurobi.com). 
+The scripts must be run in this order:
+
+1. `main.py` solves all the cases of the paper and writes the results as CSV files in `results/`: one hourly and one monthly file per case, and `summary.csv` with the annual totals of all the cases.
+2. `plots.py` reads these CSV files and generates the figures of the paper in `figures/`. It does not run the model, so `main.py` must have been run first.
+
+`main.py` uses by default the open-source solver HiGHS. Gurobi is offered as an alternative, although it needs a license, which is free for academic use ([Gurobi](https://www.gurobi.com)).
 
 A single case can be run from Python:
 
@@ -213,11 +223,6 @@ $$
 \sum_{t \in T} \left(e^t_\mathrm{tot} + e^t_\mathrm{SB,GRID}\right) \;\leq\; FLH_\mathrm{allowed} \cdot C_\mathrm{Elec}
 $$
 
-### Model size
-
-Each instance has 96,360 variables (35,040 binary) and between 105,117
-(method C) and 113,888 (hourly verification) constraints.
-
 ## Input data
 
 `data/hourly_{country}_{year}.csv`, with 8,760 rows (29 February removed in leap years):
@@ -245,11 +250,3 @@ For each case, `main.py` writes `{case}_hourly.csv` and `{case}_monthly.csv`
 all the cases. `RFNBO_DC`, `RFNBO_GRID` and `LC_GRID` are the RFNBO production
 from dedicated renewables, the RFNBO production from the grid and the low-carbon
 production from the grid.
-
-The annual utilization is unique, but the same optimum can be reached with
-different hourly schedules, so the split between hours and months may differ
-slightly between solvers.
-
-## License
-
-[LICENSE]
